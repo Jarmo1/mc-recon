@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Sunday Drive · MC Recon</title>
+  <style>
+    :root{
+      --sd-ink:#0b0b0d;
+      --sd-ink-soft:#2a2a2e;
+      --sd-paper:#f6f3ee;
+      --sd-paper-deep:#efeae2;
+      --sd-paper-edge:#e7e1d6;
+      --sd-rule:#cfc9be;
+      --sd-muted:#78736a;
+      --sd-accent:#c9302c;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      background:var(--sd-paper);
+      color:var(--sd-ink);
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+      font-size:16px;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    main{max-width:720px;margin:0 auto;padding:64px 32px 96px}
+    .eyebrow{
+      font-size:11px;font-weight:600;
+      letter-spacing:0.18em;text-transform:uppercase;
+      color:var(--sd-muted);
+      margin:0 0 18px;
+    }
+    h1{
+      font-family:'Fraunces',Georgia,'Times New Roman',serif;
+      font-size:64px;font-weight:500;
+      line-height:1.02;letter-spacing:-0.025em;
+      margin:0 0 20px;color:var(--sd-ink);
+    }
+    .lede{font-size:18px;color:var(--sd-ink-soft);margin:0;max-width:580px;line-height:1.5}
+    h2{
+      font-family:'Fraunces',Georgia,'Times New Roman',serif;
+      font-size:24px;font-weight:500;
+      letter-spacing:-0.01em;
+      margin:56px 0 16px;color:var(--sd-ink);
+    }
+    p,ol,ul{margin:0 0 14px}
+    ol,ul{padding-left:24px}
+    li{margin-bottom:8px}
+    li::marker{color:var(--sd-muted)}
+    a{color:var(--sd-ink);text-decoration:underline;text-decoration-color:var(--sd-rule);text-underline-offset:3px}
+    a:hover{text-decoration-color:var(--sd-ink)}
+    code{
+      font-family:'SF Mono','JetBrains Mono',Monaco,Menlo,Consolas,monospace;
+      font-size:0.88em;
+      background:var(--sd-paper-deep);
+      padding:2px 7px;border-radius:3px;
+      color:var(--sd-ink-soft);
+      border:1px solid var(--sd-paper-edge);
+    }
+    strong{font-weight:600;color:var(--sd-ink)}
+    .bm-section{
+      background:#fff;
+      border:1px solid var(--sd-rule);
+      border-radius:4px;
+      padding:48px 32px;
+      text-align:center;
+      margin:32px 0 8px;
+    }
+    .bm-link{
+      display:inline-block;
+      padding:18px 44px;
+      background:var(--sd-ink);
+      color:var(--sd-paper) !important;
+      text-decoration:none !important;
+      font-size:14px;font-weight:600;
+      letter-spacing:0.08em;text-transform:uppercase;
+      border:1px solid var(--sd-ink);
+      border-radius:2px;
+      cursor:grab;
+      user-select:none;
+      -webkit-user-drag:element;
+      transition:transform 0.12s ease,background 0.12s ease;
+    }
+    .bm-link:hover{background:var(--sd-ink-soft);border-color:var(--sd-ink-soft)}
+    .bm-link:active{cursor:grabbing;transform:scale(0.98)}
+    .hint{
+      font-size:13px;color:var(--sd-muted);
+      margin:18px 0 0;letter-spacing:0.02em;
+    }
+    details{
+      margin:24px 0;padding:18px 22px;
+      background:#fff;border:1px solid var(--sd-rule);
+      border-radius:4px;
+    }
+    summary{
+      cursor:pointer;font-weight:600;
+      font-size:12px;letter-spacing:0.08em;
+      text-transform:uppercase;color:var(--sd-muted);
+      list-style:none;
+      outline:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    summary::before{content:'＋ ';font-weight:400}
+    details[open] summary::before{content:'− '}
+    details pre{
+      font-family:'SF Mono','JetBrains Mono',Monaco,Menlo,Consolas,monospace;
+      font-size:11px;line-height:1.55;
+      overflow-x:auto;
+      background:var(--sd-paper-deep);
+      padding:18px;border-radius:3px;
+      margin:16px 0 0;
+      color:var(--sd-ink-soft);
+      white-space:pre-wrap;word-break:break-all;
+    }
+    .fallback{
+      margin-top:48px;padding:24px 28px;
+      background:var(--sd-paper-deep);
+      border-left:3px solid var(--sd-ink);
+      border-radius:0 4px 4px 0;
+    }
+    .fallback h2{margin-top:0;font-size:20px}
+    .fallback ol{margin-bottom:0}
+    footer{
+      margin-top:80px;padding-top:24px;
+      border-top:1px solid var(--sd-rule);
+      text-align:center;font-size:12px;
+      color:var(--sd-muted);letter-spacing:0.04em;
+    }
+    @media(max-width:600px){
+      main{padding:40px 22px 80px}
+      h1{font-size:44px}
+      h2{font-size:21px;margin-top:40px}
+      .bm-section{padding:32px 20px}
+      .bm-link{padding:14px 28px;font-size:13px}
+    }
+  </style>
+</head>
+<body>
+  <main>
+
+    <p class="eyebrow">Sunday Drive</p>
+    <h1>MC Recon</h1>
+    <p class="lede">A bookmark you click while inside MotorCentral. It quietly records the API calls the app makes as you use it, then exports them as a JSON file. No install, no DevTools.</p>
+
+    <h2>How it works</h2>
+    <ol>
+      <li>Show your bookmarks bar if it's hidden — <code>Cmd+Shift+B</code> on Mac, <code>Ctrl+Shift+B</code> on Windows.</li>
+      <li><strong>Drag</strong> the black button below up onto your bookmarks bar. (Don't just click it here — that won't do anything.)</li>
+      <li>Open <a href="https://app.motorcentral.co.nz" target="_blank" rel="noopener">app.motorcentral.co.nz</a> in another tab and log in normally.</li>
+      <li>Once MC is open and you're logged in, <strong>click the new bookmark</strong>. A black bar appears at the top of the page.</li>
+      <li>Use MC like you always would — add a vehicle, create a sale, edit a contact, whatever Brock asked you to capture. The bar counts calls as they happen.</li>
+      <li>When you're done, click <strong>Stop &amp; Download</strong> in the black bar. A <code>.json</code> file saves to your Downloads folder.</li>
+      <li>Email or Slack that JSON file back to Brock.</li>
+    </ol>
+
+    <div class="bm-section">
+      <a id="bm" class="bm-link" href="javascript:void(0);" draggable="true">📡 MC Recon</a>
+      <p class="hint">↑ drag this onto your bookmarks bar</p>
+    </div>
+
+    <h2>What gets captured</h2>
+    <ul>
+      <li>Every API call to <code>motorcentral.co.nz</code> — full URL, HTTP method, request body, response status, response body, timing</li>
+      <li>Request headers, with the <code>Authorization</code> bearer token automatically redacted before save</li>
+    </ul>
+
+    <h2>What's <em>not</em> captured</h2>
+    <ul>
+      <li>Anything outside <code>motorcentral.co.nz</code> — other tabs and other websites are ignored</li>
+      <li>Your login credentials — you log in <em>before</em> clicking the bookmark, so the login itself isn't recorded</li>
+      <li>Bearer tokens — the <code>Authorization</code> header value is stripped before the JSON is saved</li>
+    </ul>
+
+    <details>
+      <summary>Show the bookmarklet source (for verification)</summary>
+      <pre id="bm-src-display"></pre>
+    </details>
+
+    <div class="fallback">
+      <h2>If the bookmark does nothing</h2>
+      <p>Some apps have a security policy that blocks bookmarklets. If that's the case, do this instead and send the file to Brock — it captures everything the bookmark would, just via Chrome's built-in tools:</p>
+      <ol>
+        <li>Open MC, press <code>F12</code> to open DevTools, click the <strong>Network</strong> tab</li>
+        <li>Tick <strong>Preserve log</strong> in the toolbar, and make sure the red record dot is on</li>
+        <li>Do your work in MC</li>
+        <li>Right-click anywhere in the network list → <strong>Save all as HAR with content</strong></li>
+        <li>Send Brock the <code>.har</code> file (treat it as private — it contains your session token)</li>
+      </ol>
+    </div>
+
+    <footer>
+      <p>Sunday Drive · Internal tooling</p>
+    </footer>
+
+  </main>
+
+  <!-- Bookmarklet source. Embedded as text/plain so the browser doesn't execute it on this page. -->
+  <script id="bm-src" type="text/plain">(function(){if(window.__sdmcRecon){alert('MC Recon is already running on this page. Use the bar at the top to stop and download.');return;}var state={calls:[],started:new Date().toISOString()};window.__sdmcRecon=state;function sh(h){var o={};try{if(typeof Headers!=='undefined'&&h instanceof Headers){h.forEach(function(v,k){o[k]=v;});}else if(Array.isArray(h)){h.forEach(function(p){if(p&&p.length>=2)o[p[0]]=String(p[1]);});}else if(h&&typeof h==='object'){for(var k in h){if(Object.prototype.hasOwnProperty.call(h,k))o[k]=String(h[k]);}}}catch(e){}if(o.authorization)o.authorization='Bearer <redacted>';if(o.Authorization)o.Authorization='Bearer <redacted>';return o;}function tr(x,n){if(x==null)return null;var s=String(x);return s.length>n?s.substring(0,n)+'...[truncated '+(s.length-n)+' chars]':s;}function ok(u){return /motorcentral\.co\.nz/i.test(String(u||''));}function bodyStr(b){if(b==null)return null;try{if(typeof b==='string')return b;if(typeof FormData!=='undefined'&&b instanceof FormData)return '[FormData]';if(typeof Blob!=='undefined'&&b instanceof Blob)return '[Blob '+b.size+' bytes]';if(typeof URLSearchParams!=='undefined'&&b instanceof URLSearchParams)return b.toString();return JSON.stringify(b);}catch(e){return '[unserialisable body]';}}var oF=window.fetch;window.fetch=function(){var args=arguments,r=args[0],i=args[1]||{},u=typeof r==='string'?r:(r&&r.url)||'',m=(i.method||(r&&r.method)||'GET').toUpperCase(),b=bodyStr(i.body);if(!ok(u))return oF.apply(this,args);var t0=performance.now();return oF.apply(this,args).then(function(res){var clone;try{clone=res.clone();}catch(e){}var finish=function(text){state.calls.push({ts:new Date().toISOString(),duration_ms:Math.round(performance.now()-t0),source:'fetch',url:u,method:m,requestHeaders:sh(i.headers),requestBody:tr(b,50000),responseStatus:res.status,responseStatusText:res.statusText||'',responseHeaders:sh(res.headers),responseBody:tr(text,50000)});upd();};if(clone){clone.text().then(finish).catch(function(){finish(null);});}else{finish(null);}return res;}).catch(function(err){state.calls.push({ts:new Date().toISOString(),duration_ms:Math.round(performance.now()-t0),source:'fetch',url:u,method:m,requestHeaders:sh(i.headers),requestBody:tr(b,50000),error:String(err)});upd();throw err;});};var OX=window.XMLHttpRequest;function HX(){var x=new OX(),f={method:'GET',url:'',headers:{},body:null,t0:0};var oo=x.open;x.open=function(m,u){f.method=(m||'GET').toUpperCase();f.url=u||'';f.t0=performance.now();return oo.apply(x,arguments);};var oh=x.setRequestHeader;x.setRequestHeader=function(n,v){f.headers[n]=String(v);return oh.apply(x,arguments);};var os=x.send;x.send=function(b){f.body=bodyStr(b);x.addEventListener('loadend',function(){if(!ok(f.url))return;var rb='';try{rb=x.responseText||'';}catch(e){}state.calls.push({ts:new Date().toISOString(),duration_ms:Math.round(performance.now()-f.t0),source:'xhr',url:f.url,method:f.method,requestHeaders:sh(f.headers),requestBody:tr(f.body,50000),responseStatus:x.status,responseStatusText:x.statusText||'',responseHeaders:{},responseBody:tr(rb,50000)});upd();});return os.apply(x,arguments);};return x;}HX.prototype=OX.prototype;try{window.XMLHttpRequest=HX;}catch(e){}var ui=document.createElement('div');ui.id='__sdmcReconUI';ui.style.cssText='position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#0b0b0d;color:#f6f3ee;padding:10px 16px;font:13px/1.3 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 12px rgba(0,0,0,0.4);';var left=document.createElement('div');left.innerHTML='<span style="font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#f6f3ee;">Sunday Drive · MC Recon</span> &nbsp; <span id="__sdmcCnt" style="color:#cfc9be;font-variant-numeric:tabular-nums;">0 calls captured</span> &nbsp; <span style="color:#78736a;">use MC normally, then click Stop &amp; Download</span>';var btn=document.createElement('button');btn.textContent='Stop & Download';btn.style.cssText='background:#f6f3ee;color:#0b0b0d;border:none;padding:9px 18px;font:600 12px/1 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border-radius:2px;flex-shrink:0;';btn.onmouseover=function(){btn.style.background='#fff';};btn.onmouseout=function(){btn.style.background='#f6f3ee';};btn.onclick=function(){var data={meta:{generatedAt:new Date().toISOString(),startedAt:state.started,endedAt:new Date().toISOString(),callCount:state.calls.length,userAgent:navigator.userAgent,page:location.href,note:'Captured by Sunday Drive MC Recon bookmarklet. Authorization headers and bearer tokens redacted.'},calls:state.calls};var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mc-recon-'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19)+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){try{ui.remove();}catch(e){}try{window.fetch=oF;}catch(e){}try{window.XMLHttpRequest=OX;}catch(e){}delete window.__sdmcRecon;},150);};ui.appendChild(left);ui.appendChild(btn);try{document.body.appendChild(ui);document.body.style.marginTop=((parseInt(document.body.style.marginTop)||0)+44)+'px';}catch(e){alert('MC Recon: could not inject overlay. Open the browser console for debug info.');}function upd(){var e=document.getElementById('__sdmcCnt');if(e)e.textContent=state.calls.length+' call'+(state.calls.length===1?'':'s')+' captured';}console.log('%c Sunday Drive · MC Recon active ','background:#0b0b0d;color:#f6f3ee;padding:6px 10px;border-radius:2px;font-weight:600;letter-spacing:0.05em');})();</script>
+
+  <script>
+    (function(){
+      var src = document.getElementById('bm-src').textContent.trim();
+      var bm = document.getElementById('bm');
+      bm.setAttribute('href', 'javascript:' + encodeURIComponent(src) + 'void(0);');
+      var disp = document.getElementById('bm-src-display');
+      if (disp) disp.textContent = src;
+      // Prevent click-on-this-page from doing anything weird
+      bm.addEventListener('click', function(e){
+        e.preventDefault();
+        alert('Drag this button onto your bookmarks bar — clicking it here just opens an alert. Once it\'s on the bookmarks bar, open MotorCentral and click the bookmark from there.');
+      });
+    })();
+  </script>
+</body>
+</html>
